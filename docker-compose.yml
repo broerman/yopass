@@ -1,0 +1,25 @@
+volumes:
+  redis-data:
+services:
+  redis:
+    container_name: redis
+    image: redis
+    restart: always
+    expose:
+      - "6379"
+    command: redis-server --bind 0.0.0.0
+    volumes:
+      - redis-data:/data
+
+  yopass:
+    # image: jhaals/yopass:latest
+    image: gh/yopass:latest
+    container_name: yopass
+    restart: unless-stopped
+    command:  "--database=redis --redis=redis://redis:6379/0 --tls-key=/certs/yopass.gh.de.key --tls-cert=/certs/yopass.gh.de.bundle"
+    depends_on:
+      - redis
+    ports:
+      - "443:1337"
+    volumes:
+      - /usr/local/etc/certs:/certs

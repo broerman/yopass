@@ -17,3 +17,9 @@ docker save -o gh-yopass-$TAG.tar gh/yopass:$TAG
 
 
 
+
+git push origin  3weeks
+
+git clone --branch 3weeks --single-branch https://github.com/broerman/yopass.git
+
+
