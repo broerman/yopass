@@ -88,7 +88,8 @@
     "legend": "Slettes automatisk etter",
     "optionOneHourLabel": "En time",
     "optionOneDayLabel": "En dag",
-    "optionOneWeekLabel": "En uke"
+    "optionOneWeekLabel": "En uke",
+    "optionThreeWeeksLabel": "Tre uker"
   },
   "features": {
     "title": "Del hemmeligheter sikkert og enkelt",

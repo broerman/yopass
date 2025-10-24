@@ -1,0 +1,138 @@
+From cbe6d0129579076b891e0b3e4e4b26b1460dae0d Mon Sep 17 00:00:00 2001
+From: Bernd Broermann <bernd@broermann.com>
+Date: Fri, 26 Sep 2025 11:20:07 +0200
+Subject: [PATCH] add 3 weeks option
+
+---
+ website/src/features/CreateSecret.tsx | 11 +++++++++++
+ website/src/shared/locales/by.json    |  3 ++-
+ website/src/shared/locales/de.json    |  3 ++-
+ website/src/shared/locales/en.json    |  3 ++-
+ website/src/shared/locales/fr.json    |  3 ++-
+ website/src/shared/locales/no.json    |  3 ++-
+ website/src/shared/locales/ru.json    |  3 ++-
+ website/src/shared/locales/sv.json    |  3 ++-
+ 8 files changed, 25 insertions(+), 7 deletions(-)
+
+diff --git a/website/src/features/CreateSecret.tsx b/website/src/features/CreateSecret.tsx
+index f1b49dc0..4b5b350f 100644
+--- a/website/src/features/CreateSecret.tsx
++++ b/website/src/features/CreateSecret.tsx
+@@ -135,6 +135,17 @@ export default function CreateSecret() {
+                 {t('expiration.optionOneWeekLabel')}
+               </span>
+             </label>
++            <label className="cursor-pointer flex items-center space-x-3 p-2 rounded-md hover:bg-base-200 transition-colors">
++              <input
++                type="radio"
++                {...register('expiration')}
++                className="radio radio-primary"
++                value="1814400"
++              />
++              <span className="label-text font-medium">
++                {t('expiration.optionThreeWeeksLabel')}
++              </span>
++            </label>
+           </div>
+           <div className="mt-6 space-y-4">
+             {!config?.FORCE_ONETIME_SECRETS && (
+diff --git a/website/src/shared/locales/by.json b/website/src/shared/locales/by.json
+index 2ac3034b..06647dcb 100644
+--- a/website/src/shared/locales/by.json
++++ b/website/src/shared/locales/by.json
+@@ -88,7 +88,8 @@
+     "legend": "Будзе аўтаматычна выдалены праз",
+     "optionOneHourLabel": "1 гадзіна",
+     "optionOneDayLabel": "1 дзень",
+-    "optionOneWeekLabel": "1 тыдзень"
++    "optionOneWeekLabel": "1 тыдзень",
++    "optionThreeWeeksLabel": "3 тыдні"
+   },
+   "features": {
+     "title": "Дзяліцеся сакрэтамі бяспечна і без лішніх клопатаў",
+diff --git a/website/src/shared/locales/de.json b/website/src/shared/locales/de.json
+index 2b3a23b9..b238372f 100644
+--- a/website/src/shared/locales/de.json
++++ b/website/src/shared/locales/de.json
+@@ -88,7 +88,8 @@
+     "legend": "Die verschlüsselte Nachricht wird automatisch gelöscht nach",
+     "optionOneHourLabel": "Eine Stunde",
+     "optionOneDayLabel": "Ein Tag",
+-    "optionOneWeekLabel": "Eine Woche"
++    "optionOneWeekLabel": "Eine Woche",
++    "optionThreeWeeksLabel": "Drei Wochen"
+   },
+   "features": {
+     "title": "Geheimnisse sicher und einfach teilen",
+diff --git a/website/src/shared/locales/en.json b/website/src/shared/locales/en.json
+index 58241426..1f45ccbc 100644
+--- a/website/src/shared/locales/en.json
++++ b/website/src/shared/locales/en.json
+@@ -88,7 +88,8 @@
+     "legend": "Deleted automatically after",
+     "optionOneHourLabel": "One Hour",
+     "optionOneDayLabel": "One Day",
+-    "optionOneWeekLabel": "One Week"
++    "optionOneWeekLabel": "One Week",
++    "optionThreeWeeksLabel": "Three Weeks"
+   },
+   "features": {
+     "title": "Share secrets securely with ease",
+diff --git a/website/src/shared/locales/fr.json b/website/src/shared/locales/fr.json
+index aa834904..30b4d599 100644
+--- a/website/src/shared/locales/fr.json
++++ b/website/src/shared/locales/fr.json
+@@ -87,7 +87,8 @@
+     "legend": "Le message chiffré sera supprimé automatiquement après",
+     "optionOneHourLabel": "Une Heure",
+     "optionOneDayLabel": "Un Jour",
+-    "optionOneWeekLabel": "Une Semaine"
++    "optionOneWeekLabel": "Une Semaine",
++    "optionThreeWeeksLabel": "Trois Semaines"
+   },
+   "features": {
+     "title": "Partagez facilement vos secrets de manière sécurisée",
+diff --git a/website/src/shared/locales/no.json b/website/src/shared/locales/no.json
+index 35b29779..c2ca01e0 100644
+--- a/website/src/shared/locales/no.json
++++ b/website/src/shared/locales/no.json
+@@ -88,7 +88,8 @@
+     "legend": "Slettes automatisk etter",
+     "optionOneHourLabel": "En time",
+     "optionOneDayLabel": "En dag",
+-    "optionOneWeekLabel": "En uke"
++    "optionOneWeekLabel": "En uke",
++    "optionThreeWeeksLabel": "Tre uker"
+   },
+   "features": {
+     "title": "Del hemmeligheter sikkert og enkelt",
+diff --git a/website/src/shared/locales/ru.json b/website/src/shared/locales/ru.json
+index d7dc3829..9a3a37b7 100644
+--- a/website/src/shared/locales/ru.json
++++ b/website/src/shared/locales/ru.json
+@@ -88,7 +88,8 @@
+     "legend": "Будет удалён автоматически через",
+     "optionOneHourLabel": "1 час",
+     "optionOneDayLabel": "1 день",
+-    "optionOneWeekLabel": "1 неделю"
++    "optionOneWeekLabel": "1 неделю",
++    "optionThreeWeeksLabel": "3 недели"
+   },
+   "features": {
+     "title": "Делитесь секретами безопасно и без лишних усилий",
+diff --git a/website/src/shared/locales/sv.json b/website/src/shared/locales/sv.json
+index 32b90eb7..73c24796 100644
+--- a/website/src/shared/locales/sv.json
++++ b/website/src/shared/locales/sv.json
+@@ -88,7 +88,8 @@
+     "legend": "Radera automatiskt efter",
+     "optionOneHourLabel": "En timme",
+     "optionOneDayLabel": "En dag",
+-    "optionOneWeekLabel": "En vecka"
++    "optionOneWeekLabel": "En vecka",
++    "optionThreeWeeksLabel": "Tre veckor"
+   },
+   "features": {
+     "title": "Dela meddelanden säkert med enkelhet",
+--
+2.51.0

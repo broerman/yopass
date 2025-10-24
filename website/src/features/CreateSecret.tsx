@@ -135,6 +135,17 @@ export default function CreateSecret() {
                 {t('expiration.optionOneWeekLabel')}
               </span>
             </label>
+            <label className="cursor-pointer flex items-center space-x-3 p-2 rounded-md hover:bg-base-200 transition-colors">
+              <input
+                type="radio"
+                {...register('expiration')}
+                className="radio radio-primary"
+                value="1814400"
+              />
+              <span className="label-text font-medium">
+                {t('expiration.optionThreeWeeksLabel')}
+              </span>
+            </label>
           </div>
           <div className="mt-6 space-y-4">
             {!config?.FORCE_ONETIME_SECRETS && (
